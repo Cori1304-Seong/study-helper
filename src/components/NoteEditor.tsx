@@ -14,7 +14,13 @@ import {
   Trash2,
   Zap,
 } from "lucide-react";
-import { Note, NoteItem, NoteSection, NoteSectionKind } from "../types/note";
+import {
+  Note,
+  NoteConceptQuestion,
+  NoteItem,
+  NoteSection,
+  NoteSectionKind,
+} from "../types/note";
 import { deriveQuestions } from "../lib/questions";
 import { ConfigBlanks, ConfigTextarea, ProseTextarea } from "./NoteBlocks";
 
@@ -33,6 +39,11 @@ const KIND_META: Record<
     label: "명령어 표",
     hint: "명령어 / 기능 / 옵션쌍. 옵션은 하나하나가 문제가 된다.",
     derives: "열거형 + 정방향 + 역방향 + 옵션형",
+  },
+  concept: {
+    label: "질문·답 표",
+    hint: "서로 관련된 특징은 한 질문으로 묶고, 답은 핵심 동작이나 차이로 적는다.",
+    derives: "질문마다 개념형 1개",
   },
   file: {
     label: "파일 표",
@@ -58,6 +69,7 @@ const KIND_META: Record<
 
 const KIND_ORDER: NoteSectionKind[] = [
   "command",
+  "concept",
   "file",
   "config",
   "steps",
@@ -96,7 +108,9 @@ export const NoteEditor: React.FC<NoteEditorProps> = ({
       kind,
       ...(kind === "overview" || kind === "config"
         ? { body: "" }
-        : { items: [] }),
+        : kind === "concept"
+          ? { questions: [] }
+          : { items: [] }),
       ...(kind === "config" ? { path: "", blanks: [] } : {}),
     };
     patch({ sections: [...note.sections, base] });
@@ -297,6 +311,7 @@ const SectionEditor: React.FC<{
 }> = ({ section, index, total, onChange, onRemove, onMove }) => {
   const meta = KIND_META[section.kind];
   const items = section.items ?? [];
+  const questions = section.questions ?? [];
 
   const patchItem = (i: number, changes: Partial<NoteItem>) =>
     onChange({
@@ -307,6 +322,28 @@ const SectionEditor: React.FC<{
 
   const removeItem = (i: number) =>
     onChange({ items: items.filter((_, j) => j !== i) });
+
+  const patchQuestion = (i: number, changes: Partial<NoteConceptQuestion>) =>
+    onChange({
+      questions: questions.map((question, j) =>
+        j === i ? { ...question, ...changes } : question,
+      ),
+    });
+
+  const addQuestion = () =>
+    onChange({
+      questions: [
+        ...questions,
+        {
+          id: nextConceptQuestionId(questions),
+          prompt: "",
+          answer: "",
+        },
+      ],
+    });
+
+  const removeQuestion = (i: number) =>
+    onChange({ questions: questions.filter((_, j) => j !== i) });
 
   return (
     <section className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
@@ -350,6 +387,27 @@ const SectionEditor: React.FC<{
           <ConfigOrProseBody section={section} onChange={onChange} />
         )}
 
+        {section.kind === "concept" && (
+          <div className="space-y-2">
+            {questions.map((question, i) => (
+              <ConceptQuestionEditor
+                key={question.id}
+                index={i}
+                question={question}
+                onChange={(changes) => patchQuestion(i, changes)}
+                onRemove={() => removeQuestion(i)}
+              />
+            ))}
+            <button
+              onClick={addQuestion}
+              className="w-full flex items-center justify-center gap-1 text-xs py-2 rounded-xl border border-dashed border-slate-700 text-slate-400 hover:text-slate-200 hover:border-slate-600 transition"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              질문 추가
+            </button>
+          </div>
+        )}
+
         {(section.kind === "command" ||
           section.kind === "file" ||
           section.kind === "steps") && (
@@ -377,6 +435,44 @@ const SectionEditor: React.FC<{
     </section>
   );
 };
+
+const ConceptQuestionEditor: React.FC<{
+  index: number;
+  question: NoteConceptQuestion;
+  onChange: (changes: Partial<NoteConceptQuestion>) => void;
+  onRemove: () => void;
+}> = ({ index, question, onChange, onRemove }) => (
+  <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-2.5 space-y-2">
+    <div className="flex items-center justify-between">
+      <span className="text-[10px] font-semibold text-slate-500">
+        질문 {index + 1}
+      </span>
+      <IconButton onClick={onRemove} label="질문 삭제" danger>
+        <Trash2 className="w-3.5 h-3.5" />
+      </IconButton>
+    </div>
+    <textarea
+      value={question.prompt}
+      onChange={(e) => onChange({ prompt: e.target.value })}
+      placeholder="질문 — 어떤 사실이나 차이를 떠올릴지 묻는다"
+      rows={2}
+      className={`${inputClass} resize-y leading-relaxed`}
+    />
+    <textarea
+      value={question.answer}
+      onChange={(e) => onChange({ answer: e.target.value })}
+      placeholder="정답 — 핵심 내용만 간결하게"
+      rows={2}
+      className={`${inputClass} resize-y leading-relaxed`}
+    />
+    <DetailBox
+      value={question.detail}
+      onChange={(detail) => onChange({ detail })}
+      label="추가 해설"
+      placeholder="정답을 이해하는 데 도움이 되는 보충 설명"
+    />
+  </div>
+);
 
 /** overview는 본문만, config는 경로·원문·빈칸 토큰까지 */
 const ConfigOrProseBody: React.FC<{
@@ -469,9 +565,13 @@ const ItemEditor: React.FC<{
                 ? "/etc/group"
                 : kind === "steps"
                   ? "mkswap /swapfile"
-                  : "groupadd"
+                  : kind === "concept"
+                    ? "하드 링크"
+                    : "groupadd"
             }
-            className={`${inputClass} font-mono text-emerald-300`}
+            className={`${inputClass} text-emerald-300 ${
+              kind === "concept" ? "" : "font-mono"
+            }`}
           />
           <input
             value={item.desc}
@@ -682,6 +782,7 @@ const IconButton: React.FC<{
 function nextSectionId(note: Note, kind: NoteSectionKind): string {
   const slug = {
     command: "commands",
+    concept: "concepts",
     file: "files",
     config: "config",
     steps: "steps",
@@ -692,4 +793,11 @@ function nextSectionId(note: Note, kind: NoteSectionKind): string {
   let n = 2;
   while (used.has(candidate)) candidate = `${note.id}/${slug}-${n++}`;
   return candidate;
+}
+
+function nextConceptQuestionId(questions: NoteConceptQuestion[]): string {
+  const used = new Set(questions.map((question) => question.id));
+  let index = 1;
+  while (used.has(`question-${index}`)) index++;
+  return `question-${index}`;
 }

@@ -21,6 +21,7 @@ import { ConfigBlanks, ConfigBody, ConfigPath, ProseBody } from "./NoteBlocks";
 const KIND_HINT: Record<NoteSection["kind"], string> = {
   overview: "머릿속으로 설명해본 뒤 열어보세요",
   command: "명령어와 옵션을 종이에 적은 뒤 열어보세요",
+  concept: "질문에 대한 답을 떠올린 뒤 열어보세요",
   file: "경로와 필드 포맷을 적은 뒤 열어보세요",
   config: "설정 원문을 그대로 써본 뒤 열어보세요",
   steps: "순서대로 적은 뒤 열어보세요",
@@ -29,6 +30,7 @@ const KIND_HINT: Record<NoteSection["kind"], string> = {
 const KIND_BADGE: Record<NoteSection["kind"], string> = {
   overview: "서술",
   command: "명령어",
+  concept: "개념",
   file: "파일",
   config: "설정",
   steps: "절차",
@@ -219,7 +221,8 @@ const SectionList: React.FC<{
         const meta = STATUS_META[progress?.status ?? "unlearned"];
         const isRevealed = revealed.has(section.id);
         const isActive = idx === activeIndex;
-        const itemCount = section.items?.length ?? 0;
+        const itemCount =
+          section.questions?.length ?? section.items?.length ?? 0;
 
         return (
           <section
@@ -240,7 +243,9 @@ const SectionList: React.FC<{
                 <span className="text-[10px] font-mono text-slate-500 shrink-0">
                   {KIND_BADGE[section.kind]}
                   {section.kind === "steps" && ` · ${itemCount}단계`}
-                  {(section.kind === "command" || section.kind === "file") &&
+                  {(section.kind === "command" ||
+                    section.kind === "concept" ||
+                    section.kind === "file") &&
                     ` · ${itemCount}개`}
                 </span>
               </div>
@@ -325,6 +330,31 @@ export const SectionBody: React.FC<{ section: NoteSection }> = ({
     return <ProseBody body={section.body ?? ""} />;
   }
 
+  if (section.kind === "concept") {
+    return (
+      <ul className="space-y-2">
+        {(section.questions ?? []).map((question) => (
+          <li
+            key={question.id}
+            className="bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2.5"
+          >
+            <p className="text-sm font-semibold text-white break-keep">
+              {question.prompt}
+            </p>
+            <p className="text-xs text-emerald-300 mt-1 whitespace-pre-wrap break-keep">
+              {question.answer}
+            </p>
+            {question.detail && (
+              <p className="text-xs text-slate-400 mt-1 whitespace-pre-wrap break-keep">
+                {question.detail}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   if (section.kind === "config") {
     const blanks = section.blanks ?? [];
     return (
@@ -355,7 +385,11 @@ export const SectionBody: React.FC<{ section: NoteSection }> = ({
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <code className="text-sm font-mono font-semibold text-emerald-300 break-all">
+            <code
+              className={`text-sm font-semibold text-emerald-300 break-words ${
+                section.kind === "concept" ? "" : "font-mono"
+              }`}
+            >
               {item.term}
             </code>
             <p className="text-xs text-slate-300 mt-0.5 leading-relaxed break-keep">

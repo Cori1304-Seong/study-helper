@@ -3,11 +3,12 @@ import { DerivedQuestion, Note, NoteSection } from "../types/note";
 /**
  * 필기에서 문제를 파생시킨다 (PLANNING.md 4.1).
  * 문제는 저장하지 않으므로 이 함수가 유일한 출처이며,
- * id는 `섹션id + term + 문제유형`으로 항상 동일하게 계산된다.
+ * id는 `섹션id + 항목/문제 키 + 문제유형`으로 항상 동일하게 계산된다.
  */
 
 const KIND_LABEL: Record<DerivedQuestion["kind"], string> = {
   enumerate: "열거형",
+  concept: "개념형",
   "recall-term": "역방향",
   "recall-desc": "정방향",
   option: "옵션형",
@@ -67,6 +68,19 @@ function sectionQuestions(note: Note, section: NoteSection): DerivedQuestion[] {
           detail: opt.detail ?? item.detail,
         });
       }
+    }
+  }
+
+  if (section.kind === "concept") {
+    for (const question of section.questions ?? []) {
+      out.push({
+        ...base,
+        id: `${section.id}#${question.id}#concept`,
+        kind: "concept",
+        prompt: question.prompt,
+        answer: question.answer,
+        detail: question.detail,
+      });
     }
   }
 

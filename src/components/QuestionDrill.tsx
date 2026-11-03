@@ -309,7 +309,13 @@ export const QuestionDrill: React.FC = () => {
                     ))}
                   </ol>
                 ) : (
-                  <div className="bg-slate-950 rounded-xl p-4 border border-emerald-500/30 font-mono text-sm sm:text-base text-emerald-300 whitespace-pre-wrap leading-relaxed break-all">
+                  <div
+                    className={`bg-slate-950 rounded-xl p-4 border border-emerald-500/30 text-sm sm:text-base text-emerald-300 whitespace-pre-wrap leading-relaxed ${
+                      current.kind === "concept"
+                        ? "break-keep"
+                        : "font-mono break-all"
+                    }`}
+                  >
                     {current.answer}
                   </div>
                 )}

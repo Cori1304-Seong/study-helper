@@ -94,6 +94,7 @@ function noteOrderKey(note: Note): string {
 const KINDS: NoteSectionKind[] = [
   "overview",
   "command",
+  "concept",
   "file",
   "config",
   "steps",
@@ -139,6 +140,28 @@ export function validateNote(input: unknown): ValidationResult {
     if (s.kind === "overview" || s.kind === "config") {
       if (typeof s.body !== "string")
         return fail(`"${s.title}" 섹션은 본문(body)이 필요합니다.`);
+    } else if (s.kind === "concept") {
+      if (!Array.isArray(s.questions))
+        return fail(`"${s.title}" 섹션은 질문 목록(questions)이 필요합니다.`);
+      const questionIds = new Set<string>();
+      for (const question of s.questions) {
+        if (typeof question?.id !== "string" || !question.id.trim())
+          return fail(`"${s.title}" 섹션에 문제 id가 비어 있습니다.`);
+        if (questionIds.has(question.id))
+          return fail(
+            `"${s.title}" 섹션에 문제 id가 중복됩니다: ${question.id}`,
+          );
+        questionIds.add(question.id);
+        if (typeof question.prompt !== "string" || !question.prompt.trim())
+          return fail(`"${question.id}"의 질문이 비어 있습니다.`);
+        if (typeof question.answer !== "string" || !question.answer.trim())
+          return fail(`"${question.id}"의 정답이 비어 있습니다.`);
+        if (
+          question.detail !== undefined &&
+          typeof question.detail !== "string"
+        )
+          return fail(`"${question.id}"의 상세(detail)가 문자열이 아닙니다.`);
+      }
     } else {
       if (!Array.isArray(s.items))
         return fail(`"${s.title}" 섹션은 항목(items)이 필요합니다.`);
