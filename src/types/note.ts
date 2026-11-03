@@ -12,6 +12,7 @@ import { CardStatus } from "./index";
 export type NoteSectionKind =
   | "overview"
   | "command"
+  | "concept"
   | "file"
   | "config"
   | "steps";
@@ -41,11 +42,19 @@ export interface NoteItem {
   detail?: string; // 상세(원리·주의점·실무 맥락). 문제로 만들지 않는다.
 }
 
+export interface NoteConceptQuestion {
+  id: string; // 섹션 안에서 유지되는 문제 키. 수정해도 학습 기록을 보존한다.
+  prompt: string;
+  answer: string;
+  detail?: string;
+}
+
 export interface NoteSection {
   id: string; // "note-2-1-1-6/commands" — 파생 문제 id의 접두어
   title: string;
   kind: NoteSectionKind;
   items?: NoteItem[]; // command | file | steps
+  questions?: NoteConceptQuestion[]; // concept
   body?: string; // overview | config
   path?: string; // config — 설정 파일 경로
   blanks?: string[]; // config — 이 토큰이 빈칸이 된다
@@ -106,6 +115,7 @@ export interface CurriculumPart {
 
 export type QuestionKind =
   | "enumerate"
+  | "concept"
   | "recall-term"
   | "recall-desc"
   | "option"
@@ -114,7 +124,7 @@ export type QuestionKind =
   | "order";
 
 export interface DerivedQuestion {
-  /** 결정론적 id — 섹션id + term + 문제유형 (기획서 원칙 3) */
+  /** 결정론적 id — 섹션id + 항목/문제 키 + 문제유형 (기획서 원칙 3) */
   id: string;
   noteId: string;
   noteTitle: string;
