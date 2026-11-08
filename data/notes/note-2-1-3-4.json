@@ -1,0 +1,187 @@
+{
+  "id": "note-2-1-3-4",
+  "title": "프로세스 제어",
+  "book": {
+    "part": 2,
+    "chapter": 1,
+    "section": "1.3",
+    "item": "1.3.4",
+    "page": 104
+  },
+  "summary": "프로세스 우선순위와 /proc 가상 파일 시스템, cron을 이용한 주기적 작업 예약.",
+  "tags": ["프로세스", "우선순위", "/proc", "cron"],
+  "sections": [
+    {
+      "id": "note-2-1-3-4/concepts",
+      "title": "프로세스 우선순위와 작업 예약",
+      "kind": "concept",
+      "questions": [
+        {
+          "id": "pri-ni",
+          "prompt": "`ps -l` 출력의 PRI는 무엇을 나타내며, 교재 기준 범위와 사용자 프로세스에 할당되는 범위는?",
+          "answer": "PRI는 커널이 사용하는 프로세스 우선순위 값이다. 범위는 0~139이며, 사용자 공간 프로세스에는 일반적으로 100~139가 할당된다.",
+          "detail": "PRI는 값이 작을수록 우선순위가 높다. NI 범위와 nice·renice를 통한 조정은 1.3.3의 프로세스 관련 명령어에서 다룬다."
+        },
+        {
+          "id": "proc-filesystem",
+          "prompt": "/proc 파일 시스템은 무엇을 제공하며, 일반 파일 시스템과 어떤 점이 다른가?",
+          "answer": "프로세스와 커널의 상태 정보를 제공하는 가상 파일 시스템이다. 디스크에 저장된 일반 파일이 아니라 커널이 메모리의 정보를 파일 형태로 보여준다."
+        },
+        {
+          "id": "proc-pid",
+          "prompt": "/proc 아래의 숫자 이름 디렉터리는 무엇이며, 그 안에는 어떤 정보가 있는가?",
+          "answer": "각 프로세스의 PID에 해당하는 디렉터리다. 해당 프로세스의 명령행, 상태, 실행 파일, 열린 파일 디스크립터 등의 정보를 확인할 수 있다."
+        },
+        {
+          "id": "at-cron",
+          "prompt": "at과 cron은 작업 실행 시점과 반복 여부가 어떻게 다른가?",
+          "answer": "at은 지정한 시각에 한 번 실행할 작업에 사용하고, cron은 정해 둔 시간표에 따라 작업을 주기적으로 실행한다."
+        },
+        {
+          "id": "cron-fields",
+          "prompt": "사용자 crontab의 시간 지정 다섯 필드는 어떤 순서이며, 시스템 crontab에는 어떤 필드가 추가되는가?",
+          "answer": "분, 시, 날짜, 월, 요일 순이다. /etc/crontab 같은 시스템 crontab에는 실행할 사용자 이름 필드가 추가된다.",
+          "detail": "사용자 crontab은 시간 지정 다섯 필드 뒤에 명령이 온다. 시스템 crontab은 사용자 이름 뒤에 명령이 온다."
+        },
+        {
+          "id": "cron-special-chars",
+          "prompt": "cron 시간표에서 *, 쉼표(,), 하이픈(-), 슬래시(/)는 각각 어떤 의미인가?",
+          "answer": "*는 모든 값, 쉼표는 여러 값의 나열, 하이픈은 범위, 슬래시는 간격을 나타낸다.",
+          "detail": "`*/10 * * * *`는 매 10분마다 실행한다."
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-3-4/proc-files",
+      "title": "/proc의 주요 정보",
+      "kind": "file",
+      "items": [
+        {
+          "term": "/proc/[PID]/cmdline",
+          "desc": "해당 프로세스를 실행한 명령행 정보를 제공한다"
+        },
+        {
+          "term": "/proc/[PID]/cwd",
+          "desc": "해당 프로세스의 현재 작업 디렉터리를 가리킨다"
+        },
+        {
+          "term": "/proc/[PID]/environ",
+          "desc": "해당 프로세스의 환경 변수 정보를 제공한다"
+        },
+        {
+          "term": "/proc/[PID]/exe",
+          "desc": "해당 프로세스의 실행 파일을 가리킨다"
+        },
+        {
+          "term": "/proc/[PID]/fd",
+          "desc": "해당 프로세스가 연 파일 디스크립터를 보여준다"
+        },
+        {
+          "term": "/proc/cpuinfo",
+          "desc": "CPU 정보를 제공한다"
+        },
+        {
+          "term": "/proc/meminfo",
+          "desc": "물리 메모리와 스왑 메모리 정보를 제공한다"
+        },
+        {
+          "term": "/proc/mounts",
+          "desc": "시스템에 마운트된 파일 시스템 정보를 제공한다"
+        },
+        {
+          "term": "/proc/swaps",
+          "desc": "스왑 파티션 정보를 제공한다"
+        },
+        {
+          "term": "/proc/uptime",
+          "desc": "시스템 가동 시간 정보를 제공한다"
+        },
+        {
+          "term": "/proc/version",
+          "desc": "커널 버전 정보를 제공한다"
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-3-4/cron-files",
+      "title": "cron 관련 파일과 디렉터리",
+      "kind": "file",
+      "items": [
+        {
+          "term": "/etc/crontab",
+          "desc": "시스템 차원의 주기적 작업을 설정한다",
+          "detail": "시스템 crontab에는 시간 필드 뒤에 실행할 사용자 이름을 지정한다."
+        },
+        {
+          "term": "/var/spool/cron/[사용자명]",
+          "desc": "사용자별 crontab 작업을 저장한다"
+        },
+        {
+          "term": "/etc/cron.hourly",
+          "desc": "시간 단위로 실행할 작업을 둔다"
+        },
+        {
+          "term": "/etc/cron.daily",
+          "desc": "하루 단위로 실행할 작업을 둔다"
+        },
+        {
+          "term": "/etc/cron.weekly",
+          "desc": "주 단위로 실행할 작업을 둔다"
+        },
+        {
+          "term": "/etc/cron.monthly",
+          "desc": "월 단위로 실행할 작업을 둔다"
+        },
+        {
+          "term": "/etc/cron.allow",
+          "desc": "crontab 사용을 허용할 사용자를 지정한다",
+          "detail": "이 파일이 있으면 파일에 등록된 사용자만 crontab을 사용할 수 있다."
+        },
+        {
+          "term": "/etc/cron.deny",
+          "desc": "crontab 사용을 제한할 사용자를 지정한다",
+          "detail": "cron.allow가 없을 때 이 파일에 등록된 사용자의 crontab 사용을 거부한다."
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-3-4/commands",
+      "title": "작업 예약 명령어",
+      "kind": "command",
+      "items": [
+        {
+          "term": "at",
+          "desc": "지정한 시각에 한 번 실행할 작업을 예약한다"
+        },
+        {
+          "term": "crontab",
+          "desc": "사용자별 cron 작업을 등록하고 관리한다",
+          "options": [
+            {
+              "flag": "-e",
+              "meaning": "crontab 편집"
+            },
+            {
+              "flag": "-l",
+              "meaning": "등록된 crontab 목록 출력"
+            },
+            {
+              "flag": "-r",
+              "meaning": "등록된 crontab 삭제"
+            },
+            {
+              "flag": "-u [사용자명]",
+              "meaning": "대상 사용자를 지정"
+            },
+            {
+              "flag": "-i",
+              "meaning": "삭제 전에 확인"
+            }
+          ],
+          "detail": "`-i`는 `-r`과 함께 사용해 삭제 여부를 확인할 때 쓴다. root는 `-u`로 다른 사용자의 crontab을 관리할 수 있다."
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-08T13:23:19.000Z"
+}
