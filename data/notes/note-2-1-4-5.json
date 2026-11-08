@@ -1,0 +1,170 @@
+{
+  "id": "note-2-1-4-5",
+  "title": "rpm 사용법",
+  "book": { "part": 2, "chapter": 1, "section": "1.4", "item": "1.4.5", "page": 117 },
+  "summary": "rpm 명령의 설치·제거·질의·검증·리빌드 모드와 주요 옵션",
+  "tags": ["소프트웨어 설치", "rpm"],
+  "sections": [
+    {
+      "id": "note-2-1-4-5/modes",
+      "title": "rpm 모드 구분",
+      "kind": "concept",
+      "questions": [
+        {
+          "id": "rpm-modes",
+          "prompt": "rpm 명령의 모드 5가지는?",
+          "answer": "설치 및 갱신, 제거, 질의, 검증, 리빌드(소스 rpm)",
+          "detail": "사용법: rpm [option] [패키지_파일명]"
+        },
+        {
+          "id": "rebuild-command",
+          "prompt": "소스 rpm(.src.rpm)을 패키지 파일로 만드는 리빌드 모드에서 쓰는 명령어는?",
+          "answer": "rpmbuild"
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/install",
+      "title": "설치 및 갱신 모드",
+      "kind": "command",
+      "items": [
+        {
+          "term": "rpm -i",
+          "desc": "새 패키지를 설치한다",
+          "detail": "예: rpm -i gftp-2.0.19-fc15.i686.rpm",
+          "options": [
+            { "flag": "-i", "meaning": "새 패키지를 설치한다" },
+            { "flag": "-U", "meaning": "설치 또는 갱신한다(없으면 설치)" },
+            { "flag": "-F", "meaning": "이미 설치된 패키지만 갱신한다" },
+            { "flag": "-v", "meaning": "설치 과정을 자세히 출력한다" },
+            { "flag": "-h", "meaning": "진행 상황을 # 기호로 표시한다" },
+            { "flag": "--force", "meaning": "이미 설치된 패키지도 강제로 설치한다" },
+            { "flag": "--nodeps", "meaning": "의존성을 무시하고 설치한다" },
+            { "flag": "-vv", "meaning": "디버깅 정보까지 자세히 출력한다" },
+            { "flag": "--test", "meaning": "실제 설치 없이 테스트만 한다" },
+            { "flag": "--rebuilddb", "meaning": "rpm 데이터베이스를 재구성한다" }
+          ]
+        },
+        {
+          "term": "rpm -Uvh",
+          "desc": "패키지를 설치하거나 갱신하며 진행 상황을 표시한다",
+          "detail": "예: rpm -Uvh vsftpd-2.2.2-11.el6_4.1.i686.rpm"
+        },
+        {
+          "term": "rpm -Fvh",
+          "desc": "이미 설치된 패키지만 갱신하며 진행 상황을 표시한다",
+          "detail": "예: rpm -Fvh /usr/local/src/*.rpm"
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/erase",
+      "title": "제거 모드",
+      "kind": "command",
+      "items": [
+        {
+          "term": "rpm -e",
+          "desc": "설치된 패키지를 제거한다",
+          "detail": "의존성을 갖는 패키지가 있으면 제거되지 않는다.\n예: rpm -e eog, rpm -e httpd --nodeps",
+          "options": [
+            { "flag": "-e (--erase)", "meaning": "설치된 패키지를 삭제한다. 의존 패키지가 있으면 삭제되지 않는다" },
+            { "flag": "--nodeps", "meaning": "의존성을 갖는 패키지가 있어도 삭제한다" },
+            { "flag": "--test", "meaning": "실제로 제거하지 않고 테스트만 한다", "detail": "보통 -vv와 함께 쓴다" },
+            { "flag": "--allmatches", "meaning": "같은 이름의 패키지가 중복 설치되어 있으면 모두 제거한다" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/query",
+      "title": "질의 모드",
+      "kind": "command",
+      "items": [
+        {
+          "term": "rpm -q",
+          "desc": "패키지의 설치 여부와 이름·버전을 질의한다",
+          "detail": "질의 시 반드시 써야 하는 옵션. 예: rpm -q postfix → postfix-2.10.1-6.el7.x86_64",
+          "options": [
+            { "flag": "-q (--query)", "meaning": "질의 시 필수. 패키지 이름과 버전만 표시한다" },
+            { "flag": "-i (--info)", "meaning": "설치된 패키지의 정보를 출력한다", "detail": "-p와 함께 쓰면 rpm 패키지 파일의 정보를 본다" },
+            { "flag": "-l (--list)", "meaning": "패키지가 설치한 모든 파일 목록을 출력한다", "detail": "-p와 함께 쓰면 rpm 파일이 설치할 파일 목록을 본다" },
+            { "flag": "-a (--all)", "meaning": "시스템에 설치된 모든 패키지 목록을 출력한다" },
+            { "flag": "-p 패키지파일명 (--package)", "meaning": "rpm 패키지 파일에 대한 정보를 보여 준다", "detail": "패키지 파일의 정확한 이름을 입력해야 한다" },
+            { "flag": "-f 파일명 (--file)", "meaning": "지정한 파일을 설치한 패키지 이름을 출력한다" },
+            { "flag": "-c (--configfiles)", "meaning": "패키지의 설정 파일이나 스크립트 파일을 출력한다" },
+            { "flag": "-d (--docfiles)", "meaning": "패키지의 문서 파일을 출력한다" },
+            { "flag": "-R (--requires)", "meaning": "패키지가 의존하는(필요로 하는) 패키지 목록을 보여 준다" },
+            { "flag": "--changelog", "meaning": "패키지의 바뀐 내역을 최근부터 연대순으로 보여 준다" },
+            { "flag": "--scripts", "meaning": "설치 및 제거 관련 스크립트를 보여 준다" },
+            { "flag": "--filesbypkg", "meaning": "목록으로 보이는 파일 앞에 패키지명을 붙인다" },
+            { "flag": "--queryformat (--qf)", "meaning": "질의 결과를 원하는 형태로 출력한다", "detail": "C의 printf()와 유사. 예: rpm -qa --queryformat \"%10{size} %{name}\\n\"" }
+          ]
+        },
+        { "term": "rpm -qa", "desc": "설치된 모든 패키지 정보를 출력한다", "detail": "예: rpm -qa | grep mail" },
+        { "term": "rpm -qi sendmail", "desc": "sendmail 패키지의 정보를 출력한다" },
+        { "term": "rpm -ql sendmail", "desc": "sendmail 패키지가 설치한 파일 목록을 출력한다" },
+        { "term": "rpm -qc sendmail", "desc": "sendmail 패키지의 환경설정 파일과 실행 데몬 스크립트를 출력한다" },
+        { "term": "rpm -qf /bin/ls", "desc": "/bin/ls 파일을 설치한 패키지를 출력한다" },
+        { "term": "rpm -qd grub", "desc": "grub 패키지의 문서 및 man 페이지 파일을 출력한다" },
+        { "term": "rpm -qR sendmail", "desc": "sendmail이 의존하는 패키지를 출력한다" },
+        { "term": "rpm -q --changelog sendmail", "desc": "sendmail의 변경 내역을 최근순으로 출력한다" },
+        { "term": "rpm -q --scripts sendmail", "desc": "sendmail의 설치·제거 스크립트를 출력한다" },
+        { "term": "rpm -qip totem-2.28.6-2.el6.i686.rpm", "desc": "rpm 패키지 파일 자체의 정보를 출력한다" },
+        { "term": "rpm -qlp totem-2.28.6-2.el6.i686.rpm", "desc": "rpm 패키지 파일이 설치할 파일 목록을 출력한다" },
+        { "term": "rpm -qp --filesbypkg *.rpm", "desc": "여러 rpm 파일의 목록에 각 파일 앞에 패키지 이름을 붙여 출력한다" }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/verify",
+      "title": "검증 모드",
+      "kind": "command",
+      "items": [
+        {
+          "term": "rpm -V",
+          "desc": "rpm DB의 메타데이터와 비교해 파일의 변경 여부를 검증한다",
+          "detail": "크기, 허가권, 소유권, 파일 형식 등의 변경을 찾아낸다.",
+          "options": [
+            { "flag": "-V (--verify)", "meaning": "검증 시 사용하는 기본 옵션" },
+            { "flag": "-a", "meaning": "모든 패키지를 검사할 때 사용한다" }
+          ]
+        },
+        { "term": "rpm -Va", "desc": "시스템에 설치된 모든 패키지를 검증한다" },
+        { "term": "rpm -V vsftpd", "desc": "vsftpd 패키지를 검증한다" }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/verify-codes",
+      "title": "검증 결과 코드",
+      "kind": "command",
+      "items": [
+        { "term": "S", "desc": "파일 크기(File Size) 변경" },
+        { "term": "M", "desc": "파일 모드(Permission & File Type) 변경" },
+        { "term": "5", "desc": "메시지 다이제스트(보통 MD5) 변경" },
+        { "term": "D", "desc": "장치 파일의 메이저/마이너 번호 불일치" },
+        { "term": "L", "desc": "링크 파일 경로 불일치" },
+        { "term": "U", "desc": "소유자 변경" },
+        { "term": "G", "desc": "그룹 소유권 변경" },
+        { "term": "T", "desc": "수정 시간(Modify Time) 변경" },
+        { "term": "P", "desc": "권한(Capability) 변경" },
+        { "term": ".", "desc": "테스트 통과" },
+        { "term": "?", "desc": "테스트를 수행하지 못함(예: 허가권 거부)" }
+      ]
+    },
+    {
+      "id": "note-2-1-4-5/rebuild",
+      "title": "리빌드 모드",
+      "kind": "command",
+      "items": [
+        {
+          "term": "rpmbuild",
+          "desc": "소스 rpm(.src.rpm)을 rpm 패키지 파일로 만든다",
+          "detail": "사용법: rpmbuild [option] 소스패키지\n예: rpmbuild --rebuild gftp-2.0.19-8.fc18.src.rpm\nroot가 실행하면 /root/rpmbuild 안에 생성되고, x86_64 기반이면 rpm 파일은 /root/rpmbuild/RPMS/x86_64에 생성된다.",
+          "options": [
+            { "flag": "--rebuild", "meaning": "소스 rpm 파일로 rpm 패키지를 생성한다" }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-08T14:30:00.000Z"
+}

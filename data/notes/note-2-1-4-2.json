@@ -1,0 +1,104 @@
+{
+  "id": "note-2-1-4-2",
+  "title": "소스 파일을 이용한 설치",
+  "book": {
+    "part": 2,
+    "chapter": 1,
+    "section": "1.4",
+    "item": "1.4.2",
+    "page": 109
+  },
+  "summary": "소스 설치 5단계와 configure·make·make install의 역할.",
+  "tags": ["소프트웨어 설치", "소스 설치"],
+  "sections": [
+    {
+      "id": "note-2-1-4-2/steps",
+      "title": "소스 설치 절차",
+      "kind": "steps",
+      "items": [
+        {
+          "term": "압축 풀기",
+          "desc": "tar 등으로 소스 파일의 압축을 푼다"
+        },
+        {
+          "term": "디렉터리 이동",
+          "desc": "압축을 풀어 생긴 소스 디렉터리로 이동한다"
+        },
+        {
+          "term": "configure",
+          "desc": "시스템 환경에 맞는 Makefile을 만든다"
+        },
+        {
+          "term": "make",
+          "desc": "소스를 컴파일해 실행 파일을 만든다"
+        },
+        {
+          "term": "make install",
+          "desc": "실행 파일을 지정한 디렉터리에 설치한다"
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-4-2/commands",
+      "title": "소스 설치 명령어",
+      "kind": "command",
+      "items": [
+        {
+          "term": "configure",
+          "desc": "소스 프로그램의 환경설정을 하는 스크립트",
+          "options": [
+            {
+              "flag": "--help",
+              "meaning": "지원되는 옵션 정보 출력"
+            },
+            {
+              "flag": "--prefix=[디렉터리]",
+              "meaning": "설치할 디렉터리 지정",
+              "detail": "예: `./configure --prefix=/usr/local/apache`"
+            }
+          ]
+        },
+        {
+          "term": "make",
+          "desc": "Makefile을 읽어 소스 코드에서 실행 파일과 라이브러리를 자동으로 빌드한다",
+          "options": [
+            {
+              "flag": "clean",
+              "meaning": "configure 작업으로 생성된 파일 제거",
+              "detail": "configure를 다시 작업하기 전에 실행한다."
+            }
+          ],
+          "detail": "configure로 변경된 내용을 반영하고, 타겟과 의존성(dependencies) 관련 작업을 한 뒤 최종 실행 파일을 만든다."
+        },
+        {
+          "term": "make install",
+          "desc": "컴파일된 실행 파일을 지정한 속성으로 지정된 디렉터리에 설치한다"
+        }
+      ]
+    },
+    {
+      "id": "note-2-1-4-2/concepts",
+      "title": "소스 설치 활용 포인트",
+      "kind": "concept",
+      "questions": [
+        {
+          "id": "required-tools",
+          "prompt": "소스 설치를 하려면 어떤 응용 프로그램들이 필요한가?",
+          "answer": "tar 같은 압축 도구, GNU C 컴파일러인 gcc, 의존성 검사 도구인 make가 필요하다."
+        },
+        {
+          "id": "configure-detect",
+          "prompt": "configure 스크립트는 시스템에서 어떤 정보를 찾아내며, 그 결과로 무엇을 만드는가?",
+          "answer": "컴파일에 필요한 컴파일러, 라이브러리, 유틸리티 등의 정보를 시스템에서 찾아내고, 이를 이용해 사용자 시스템에 맞는 Makefile을 만든다.",
+          "detail": "configure는 보통 소스 코드 최상위 디렉터리에 있으며, 사용자가 스크립트를 직접 수정하거나 따로 설정할 필요는 없다."
+        },
+        {
+          "id": "dot-slash",
+          "prompt": "configure를 실행할 때 `./configure`처럼 앞에 `./`를 붙여야 하는 이유는?",
+          "answer": "압축을 풀어 생성된 소스 디렉터리는 PATH에 등록되어 있지 않기 때문이다."
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-08T14:10:55.000Z"
+}

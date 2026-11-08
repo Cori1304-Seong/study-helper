@@ -1,0 +1,55 @@
+{
+  "id": "note-2-1-4-3",
+  "title": "패키지 파일을 이용한 설치",
+  "book": {
+    "part": 2,
+    "chapter": 1,
+    "section": "1.4",
+    "item": "1.4.3",
+    "page": 110
+  },
+  "summary": "RPM 패키지 관리 기법의 개요와 rpm 파일명 형식, 아키텍처 표기.",
+  "tags": ["소프트웨어 설치", "패키지", "RPM"],
+  "sections": [
+    {
+      "id": "note-2-1-4-3/concepts",
+      "title": "RPM 패키지와 파일명 형식",
+      "kind": "concept",
+      "questions": [
+        {
+          "id": "rpm-overview",
+          "prompt": "RPM은 어디에서 만든 패키지 관리 기법이며, rpm 명령으로 어떤 관리를 할 수 있는가?",
+          "answer": "레드햇사에서 만든 패키지 관리 기법으로 프로그램을 .rpm 파일로 배포한다. rpm 명령으로 설치·갱신·제거·검증·질의를 할 수 있다."
+        },
+        {
+          "id": "rpm-filename",
+          "prompt": "rpm 패키지 파일명은 어떤 형식으로 구성되는가?",
+          "answer": "`패키지이름-버전-릴리즈.리눅스버전.아키텍처.rpm` 형식이다."
+        },
+        {
+          "id": "rpm-release",
+          "prompt": "rpm 파일명에서 릴리즈는 무엇을 뜻하는가?",
+          "answer": "한 버전의 패키지를 몇 번 빌드했는지를 나타낸다."
+        },
+        {
+          "id": "rpm-example",
+          "prompt": "`httpd-2.4.41-5.fc29.x86_64.rpm`에서 패키지 이름, 버전, 릴리즈, 리눅스 버전, 아키텍처는 각각 무엇인가?",
+          "answer": "패키지 이름은 httpd, 버전은 2.4.41, 릴리즈는 5, 리눅스 버전은 fc29(Fedora 29), 아키텍처는 x86_64다.",
+          "detail": "`httpd-2.4.6-90.el7.centos.x86_64.rpm`처럼 최근에는 아키텍처 부분에 el7과 centos를 함께 표기하기도 한다. `sendmail-8.12.8-6.i386.rpm` 같은 초기 형식은 리눅스 버전을 명시하지 않았다."
+        },
+        {
+          "id": "arch-x86",
+          "prompt": "rpm 아키텍처 표기에서 i386~i686, ia64, x86_64는 각각 어떤 시스템을 뜻하는가?",
+          "answer": "i386·i486·i586·i686은 인텔 x86 호환 계열, ia64는 IA-64(Itanium), x86_64는 x86 계열 64bit CPU용이다.",
+          "detail": "x86_64는 최근에 사용하는 64bit 표기법이다."
+        },
+        {
+          "id": "arch-others",
+          "prompt": "rpm 아키텍처 표기에서 alpha, ppc, ppc64, sparc, s390은 각각 어떤 시스템용인가?",
+          "answer": "alpha는 Digital 알파 서버, ppc는 매킨토시 PowerPC, ppc64는 PowerPC 64bit, sparc는 Sun Microsystems, s390은 IBM s/390용이다."
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-08T13:50:42.000Z"
+}
