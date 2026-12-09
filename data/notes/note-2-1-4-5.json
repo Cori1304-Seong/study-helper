@@ -33,14 +33,14 @@
           "desc": "새 패키지를 설치한다",
           "detail": "예: rpm -i gftp-2.0.19-fc15.i686.rpm",
           "options": [
-            { "flag": "-i", "meaning": "새 패키지를 설치한다" },
-            { "flag": "-U", "meaning": "설치 또는 갱신한다(없으면 설치)" },
-            { "flag": "-F", "meaning": "이미 설치된 패키지만 갱신한다" },
-            { "flag": "-v", "meaning": "설치 과정을 자세히 출력한다" },
-            { "flag": "-h", "meaning": "진행 상황을 # 기호로 표시한다" },
+            { "flag": "-i (install)", "meaning": "새 패키지를 설치한다" },
+            { "flag": "-U (Upgrade)", "meaning": "설치 또는 갱신한다(없으면 설치)" },
+            { "flag": "-F (Freshen)", "meaning": "이미 설치된 패키지만 갱신한다" },
+            { "flag": "-v (verbose)", "meaning": "설치 과정을 자세히 출력한다" },
+            { "flag": "-h (hash)", "meaning": "진행 상황을 # 기호로 표시한다" },
             { "flag": "--force", "meaning": "이미 설치된 패키지도 강제로 설치한다" },
             { "flag": "--nodeps", "meaning": "의존성을 무시하고 설치한다" },
-            { "flag": "-vv", "meaning": "디버깅 정보까지 자세히 출력한다" },
+            { "flag": "-vv (very verbose)", "meaning": "디버깅 정보까지 자세히 출력한다" },
             { "flag": "--test", "meaning": "실제 설치 없이 테스트만 한다" },
             { "flag": "--rebuilddb", "meaning": "rpm 데이터베이스를 재구성한다" }
           ]
@@ -125,7 +125,7 @@
           "detail": "크기, 허가권, 소유권, 파일 형식 등의 변경을 찾아낸다.",
           "options": [
             { "flag": "-V (--verify)", "meaning": "검증 시 사용하는 기본 옵션" },
-            { "flag": "-a", "meaning": "모든 패키지를 검사할 때 사용한다" }
+            { "flag": "-a (all)", "meaning": "모든 패키지를 검사할 때 사용한다" }
           ]
         },
         { "term": "rpm -Va", "desc": "시스템에 설치된 모든 패키지를 검증한다" },

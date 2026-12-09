@@ -28,15 +28,15 @@
           "detail": "옵션 없이 사용하면 하드링크, -s 옵션을 사용하면 심볼릭 링크\n\nln [option] {원본 대상파일명}",
           "options": [
             {
-              "flag": "-s",
+              "flag": "-s (symbolic)",
               "meaning": "심볼릭 링크 생성 (--symbolic)"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "링크 만드는 정보를 자세히 출력 (--verbose)"
             },
             {
-              "flag": "-f",
+              "flag": "-f (force)",
               "meaning": "링크 파일 존재 시에 삭제하고 생성한다 (--force)"
             }
           ]

@@ -21,50 +21,50 @@
           "desc": "사용자의 셀, 홈, 디렉터리, 그룹, UID, GID 등을 변경하는 명령어로 사용자 관려하여 대부분의 정보를 변경할 수 있다. ",
           "options": [
             {
-              "flag": "-d",
+              "flag": "-d (directory)",
               "meaning": "사용자의 홈 디렉터리를 변경한다. (변경할 디렉토리가 미리 생성되어야 한다)",
               "detail": "-m과 같이 사용면 사용하던 홈 디렉터리의 파일과 디렉터리도 같이 옮겨주므로 이 경우에는 디렉터리를 생성할 필요가없다. \nex) usermod -d /home2/posein -m posein"
             },
             {
-              "flag": "-g [GID/그룹명]",
+              "flag": "-g [GID/그룹명] (gid)",
               "meaning": "사용자의 그룹을 변경"
             },
             {
-              "flag": "-s",
+              "flag": "-s (shell)",
               "meaning": "사용자의 셀 변경"
             },
             {
-              "flag": "-u [UID]",
+              "flag": "-u [UID] (uid)",
               "meaning": "사용자의 uid 변경 ",
               "detail": "- 기존 파일들의 소유권 유지를 위해 -o와 조합되거나 소유권 재설정 필요"
             },
             {
-              "flag": "-a",
+              "flag": "-a (append)",
               "meaning": "보조 그룹 추가",
               "detail": "$-aG 형태로 조합하여 사용. 기존 보조 그룹을 유지하며 새 그룹 추가"
             },
             {
-              "flag": "-l",
+              "flag": "-l (login)",
               "meaning": "계정 이름(ID) 변경",
               "detail": "사용법: usermod -l [새_계정명] [기존_계정명]\n- usermod -l만 실행하면 계정 이름만 변경되고 홈 디렉터리 경로 및 디렉터리명은 기존 그대로 유지된다\n- 제대로 된 사용법: $usermod -l newuser -d /home/newuser -m olduser"
             },
             {
-              "flag": "-L",
+              "flag": "-L (Lock)",
               "meaning": "계정 잠금 (Lock)",
               "detail": "/etc/shadow 패스워드 필드 맨 앞에 ! 추가 (passwd -l과 동일)"
             },
             {
-              "flag": "-U",
+              "flag": "-U (Unlock)",
               "meaning": "계정 잠금 해제 (Unlock)",
               "detail": "/etc/shadow 패스워드 필드의 ! 제거 (passwd -u과 동일)"
             },
             {
-              "flag": "-e",
+              "flag": "-e (expiredate)",
               "meaning": "계정 만료 날짜 지정",
               "detail": "사용법: usermod -e [YYYY-MM-DD]\n지정한 날짜에 계정이 만료되도록 설정 (chage -E와 동일)"
             },
             {
-              "flag": "-f",
+              "flag": "-f (--inactive)",
               "meaning": "패스워드 만료 후 유예일수",
               "detail": "사용법: usermod -f [일수] \n- 패스워드 만료 후 계정 비활성화까지의 일수 (chage -I와 동일)"
             }
@@ -75,7 +75,7 @@
           "desc": "사용자 계정 삭제 명령어 ",
           "options": [
             {
-              "flag": "-r",
+              "flag": "-r (remove)",
               "meaning": "사용자의 홈 디렉토리 및 메일 관련 파일까지 제거한다. ",
               "detail": "사용법: userdel -r [사용자명]\n\n## -r (--remove) 옵션 실행 시 실제 삭제되는 대상\n/etc/passwd, /etc/shadow, /etc/group, /etc/gshadow 파일 내 계정 및 그룹 정보 삭제\n/home/testuser (해당 계정의 홈 디렉터리와 내부 모든 파일/폴더)\n/var/spool/mail/testuser (해당 계정의 메일 스풀 파일)"
             },

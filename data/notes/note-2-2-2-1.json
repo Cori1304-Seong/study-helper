@@ -28,12 +28,12 @@
           "detail": "parted /dev/sdb → 대화형 모드로 진입하고 (parted) 프롬프트가 뜬다.\n2TB 초과 디스크는 fdisk 대신 parted 또는 gdisk를 쓴다 — 둘의 역할을 묻는 문제가 나온다.",
           "options": [
             {
-              "flag": "-s",
+              "flag": "-s (script)",
               "meaning": "프롬프트 입력 없이 명령어를 즉시 실행하고 종료",
               "detail": "--script와 같다. 경고 메시지를 억제하고 사용자 입력을 받지 않는다.\n예: parted -s /dev/sdb mklabel gpt\n자동화 스크립트의 필수 옵션이고, 필기 보기에 자주 나온다."
             },
             {
-              "flag": "-l",
+              "flag": "-l (list)",
               "meaning": "모든 블록 디바이스의 파티션 테이블을 출력",
               "detail": "parted -l — 디스크 목록과 레이아웃을 한눈에 본다."
             }

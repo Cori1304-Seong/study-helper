@@ -158,23 +158,23 @@
           "desc": "사용자별 cron 작업을 등록하고 관리한다",
           "options": [
             {
-              "flag": "-e",
+              "flag": "-e (edit)",
               "meaning": "crontab 편집"
             },
             {
-              "flag": "-l",
+              "flag": "-l (list)",
               "meaning": "등록된 crontab 목록 출력"
             },
             {
-              "flag": "-r",
+              "flag": "-r (remove)",
               "meaning": "등록된 crontab 삭제"
             },
             {
-              "flag": "-u [사용자명]",
+              "flag": "-u [사용자명] (user)",
               "meaning": "대상 사용자를 지정"
             },
             {
-              "flag": "-i",
+              "flag": "-i (interactive)",
               "meaning": "삭제 전에 확인"
             }
           ],

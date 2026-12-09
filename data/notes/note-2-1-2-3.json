@@ -22,17 +22,17 @@
           "detail": "리눅스는 모든 디바이스와 파일 시스템을 단일 트리 구조(/)로 관리한다. 하드디스크 파티션, USB, ISO 이미지 등을 특정 디렉터리에 붙이는 작업을 마운트(Mount)라 한다",
           "options": [
             {
-              "flag": "-t <type>",
+              "flag": "-t <type> (type)",
               "meaning": "파일 시스템 종류 지정",
               "detail": "(ext4, xfs, vfat, nfs, iso9660, cifs 등)을 넣는다 "
             },
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "noauto를 제외한 모든 파일 시스템을 마운트.",
               "detail": "etc/fstab 파일에 등록된 마운트 설정 중 noauto를 제외한 모든 파일 시스템을 마운트."
             },
             {
-              "flag": "-o <options>",
+              "flag": "-o <options> (options)",
               "meaning": "세부 마운트 속성 지정",
               "detail": "1. ro / rw: 읽기 전용 / 읽기 쓰기 가능.\n2. remount: 이미 마운트된 파일 시스템의 속성을 변경하여 다시 마운트 (예: mount -o remount,rw /).\n3. loop: ISO 이미지 파일 등을 블록 장치처럼 마운트할 때 사용 (mount -o loop ubuntu.iso /mnt/iso).\n4. noexec / exec: 해당 파일 시스템 내 바이너리 실행 금지 / 허용 (보안 설정 관련).\n5. nosuid / suid: SetUID, SetGID 비트 무시 / 허용."
             }
@@ -44,15 +44,15 @@
           "detail": "umount [옵션] <디바이스명 또는 마운트포인트>",
           "options": [
             {
-              "flag": "-f",
+              "flag": "-f (force)",
               "meaning": "네트워크 파일 시스템(NFS 등)이 응답하지 않거나 연결이 끊어졌을 때 강제로 마운트 해제"
             },
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "/etc/mtab 파일에 등록된 모든 파일 시스템의 마운트를 해제함 (단, /proc, /sys 등 핵심 시스템은 제외)"
             },
             {
-              "flag": "-t",
+              "flag": "-t (type)",
               "meaning": "지정한 파일 시스템 타입(ext4, nfs 등)을 가진 마운트만 선택하여 해제함."
             }
           ]
@@ -63,7 +63,7 @@
           "detail": "fdisk [옵션] <디바이스_장치명>\n\n셸 옵션은 조회용뿐이고, 실제 파티션 작업(n/d/p/t/w/q)은 fdisk /dev/sdb로 들어간 대화형 모드의 내부 커맨드다 — 둘을 구분해서 출제된다.\n2TB 초과 디스크는 MBR 한계 때문에 fdisk 대신 parted나 gdisk를 쓴다.",
           "options": [
             {
-              "flag": "-l",
+              "flag": "-l (list)",
               "meaning": "장착된 디스크들의 파티션 테이블 정보 출력",
               "detail": "fdisk -l — 장치명을 주면 그 디스크만 본다 (fdisk -l /dev/sdb)."
             }
@@ -74,22 +74,22 @@
           "desc": "생성된 파티션 블록 장치에 빈 파일 시스템(ext4, XFS 등)을 구축(포맷)하는 명령어",
           "options": [
             {
-              "flag": "-t",
+              "flag": "-t (type)",
               "meaning": "생성할 파일시스템 유형 지정 (기본값: ext2/ext4)",
               "detail": "mkfs -t [파일시스템 ] [파티션 파일 경로]\nex) mkfs -t xfs /dev/sdc1"
             },
             {
-              "flag": "-b ",
+              "flag": "-b (block size)",
               "meaning": "블록 크기를 바이트 단위로 지정 (1024, 2048, 4096 등)",
               "detail": "mkfs -b [블록 크기] [파티션 파일 경로]\nex) mkfs -t xfs /dev/sdc1"
             },
             {
-              "flag": "-L",
+              "flag": "-L (Label)",
               "meaning": "파일시스템에 레이블(이름) 부여",
               "detail": "mkfs -L [볼륨 레이블] [파티션 파일 경로]\n"
             },
             {
-              "flag": "-F",
+              "flag": "-F (Force)",
               "meaning": "강제(Force) 실행. 마운트되어 있거나 기존 파일시스템이 존재해도 덮어씀"
             }
           ],

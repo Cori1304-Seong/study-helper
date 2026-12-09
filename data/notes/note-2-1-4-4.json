@@ -15,19 +15,19 @@
           "desc": "여러 파일·디렉터리를 하나의 파일로 묶거나 푼다",
           "detail": "사용법: tar [option] 묶음파일명 대상파일\n묶기만 할 뿐 압축은 하지 않으며, 압축 옵션을 함께 쓰면 압축까지 한다.",
           "options": [
-            { "flag": "-c", "meaning": "파일·디렉터리를 하나로 묶어 새 tar 파일을 생성" },
-            { "flag": "-x", "meaning": "묶인 tar 파일을 풀기" },
-            { "flag": "-v", "meaning": "처리 중인 파일 목록을 화면에 보여주기" },
-            { "flag": "-f 파일명", "meaning": "작업 대상 tar 파일 이름을 지정" },
-            { "flag": "-r", "meaning": "tar 파일의 끝에 파일을 추가" },
-            { "flag": "-t", "meaning": "tar 파일에 묶인 내용의 목록을 확인" },
-            { "flag": "-h", "meaning": "심볼릭 링크가 가리키는 원본 파일을 묶기" },
-            { "flag": "-C", "meaning": "작업 디렉터리를 변경(풀 위치 지정)" },
-            { "flag": "-p", "meaning": "파일의 원래 권한을 유지" },
-            { "flag": "-Z", "meaning": "compress로 압축/해제 (.Z)" },
-            { "flag": "-z", "meaning": "gzip으로 압축/해제 (.gz)" },
-            { "flag": "-j", "meaning": "bzip2로 압축/해제 (.bz2)" },
-            { "flag": "-J", "meaning": "xz로 압축/해제 (.xz)" }
+            { "flag": "-c (create)", "meaning": "파일·디렉터리를 하나로 묶어 새 tar 파일을 생성" },
+            { "flag": "-x (extract)", "meaning": "묶인 tar 파일을 풀기" },
+            { "flag": "-v (verbose)", "meaning": "처리 중인 파일 목록을 화면에 보여주기" },
+            { "flag": "-f 파일명 (file)", "meaning": "작업 대상 tar 파일 이름을 지정" },
+            { "flag": "-r (--append)", "meaning": "tar 파일의 끝에 파일을 추가" },
+            { "flag": "-t (table of contents, --list)", "meaning": "tar 파일에 묶인 내용의 목록을 확인" },
+            { "flag": "-h (--dereference)", "meaning": "심볼릭 링크가 가리키는 원본 파일을 묶기" },
+            { "flag": "-C (Change directory)", "meaning": "작업 디렉터리를 변경(풀 위치 지정)" },
+            { "flag": "-p (preserve permissions)", "meaning": "파일의 원래 권한을 유지" },
+            { "flag": "-Z (compress)", "meaning": "compress로 압축/해제 (.Z)" },
+            { "flag": "-z (gzip)", "meaning": "gzip으로 압축/해제 (.gz)" },
+            { "flag": "-j (--bzip2)", "meaning": "bzip2로 압축/해제 (.bz2)" },
+            { "flag": "-J (--xz)", "meaning": "xz로 압축/해제 (.xz)" }
           ]
         }
       ]
@@ -42,13 +42,13 @@
           "desc": "파일을 압축해 .gz 파일을 만든다",
           "detail": "압축 해제는 gunzip 또는 gzip -d\n예: gzip posein.tar → posein.tar.gz",
           "options": [
-            { "flag": "-d", "meaning": "압축 풀기" },
-            { "flag": "-1", "meaning": "빠르게 압축(압축률 낮음)" },
-            { "flag": "-9", "meaning": "최대로 압축(시간 오래 걸림)" },
-            { "flag": "-c", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
-            { "flag": "-l", "meaning": "압축 파일의 정보 확인" },
-            { "flag": "-r", "meaning": "하위 디렉터리까지 재귀적으로 압축" },
-            { "flag": "-v", "meaning": "압축 진행 정보를 출력" }
+            { "flag": "-d (decompress)", "meaning": "압축 풀기" },
+            { "flag": "-1 (--fast)", "meaning": "빠르게 압축(압축률 낮음)" },
+            { "flag": "-9 (--best)", "meaning": "최대로 압축(시간 오래 걸림)" },
+            { "flag": "-c (--stdout)", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
+            { "flag": "-l (list)", "meaning": "압축 파일의 정보 확인" },
+            { "flag": "-r (recursive)", "meaning": "하위 디렉터리까지 재귀적으로 압축" },
+            { "flag": "-v (verbose)", "meaning": "압축 진행 정보를 출력" }
           ]
         },
         {
@@ -56,11 +56,11 @@
           "desc": "블록 정렬 방식으로 압축해 .bz2 파일을 만든다",
           "detail": "gzip보다 압축률이 좋지만 시간이 더 걸린다. 해제는 bunzip2 또는 bzip2 -d",
           "options": [
-            { "flag": "-d", "meaning": "압축 풀기" },
-            { "flag": "-1", "meaning": "빠르게 압축(압축률 낮음)" },
-            { "flag": "-9", "meaning": "최대로 압축" },
-            { "flag": "-c", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
-            { "flag": "-f", "meaning": "기존 파일이 있어도 강제로 덮어쓰기" }
+            { "flag": "-d (decompress)", "meaning": "압축 풀기" },
+            { "flag": "-1 (--fast)", "meaning": "빠르게 압축(압축률 낮음)" },
+            { "flag": "-9 (--best)", "meaning": "최대로 압축" },
+            { "flag": "-c (--stdout)", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
+            { "flag": "-f (force)", "meaning": "기존 파일이 있어도 강제로 덮어쓰기" }
           ]
         },
         {
@@ -68,8 +68,8 @@
           "desc": "LZMA2 방식으로 압축해 .xz 파일을 만든다",
           "detail": "해제는 unxz 또는 xz -d",
           "options": [
-            { "flag": "-z", "meaning": "압축(기본 동작)" },
-            { "flag": "-d", "meaning": "압축 풀기" }
+            { "flag": "-z (compress)", "meaning": "압축(기본 동작)" },
+            { "flag": "-d (decompress)", "meaning": "압축 풀기" }
           ]
         },
         {
@@ -77,8 +77,8 @@
           "desc": "파일을 압축해 .Z 파일을 만든다",
           "detail": "해제는 uncompress",
           "options": [
-            { "flag": "-c", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
-            { "flag": "-v", "meaning": "압축 정보를 출력" }
+            { "flag": "-c (stdout)", "meaning": "결과를 표준 출력으로 보내고 원본 유지" },
+            { "flag": "-v (verbose)", "meaning": "압축 정보를 출력" }
           ]
         },
         {
@@ -86,7 +86,7 @@
           "desc": "여러 파일을 묶으면서 압축해 .zip 파일을 만든다",
           "detail": "해제는 unzip",
           "options": [
-            { "flag": "-r", "meaning": "하위 디렉터리까지 포함해 압축" }
+            { "flag": "-r (recursive)", "meaning": "하위 디렉터리까지 포함해 압축" }
           ]
         }
       ]
@@ -101,8 +101,8 @@
           "desc": "C 소스 파일을 컴파일해 실행 파일을 만든다",
           "detail": "사용법: gcc [option] 파일명\n옵션이 없으면 실행 파일이 a.out으로 생성된다.\n예: gcc -o sum sum.c → sum 실행 파일 생성\n예: gcc -c sum.c → sum.o 오브젝트 파일 생성\n예: gcc -o LinkedList LinkedList.o Test_LinkedList.o → 오브젝트 파일로 실행 파일 생성",
           "options": [
-            { "flag": "-o", "meaning": "컴파일 시 실행 파일의 이름을 지정" },
-            { "flag": "-c", "meaning": "링크하지 않고 목적 파일(.o)만 생성" }
+            { "flag": "-o (output)", "meaning": "컴파일 시 실행 파일의 이름을 지정" },
+            { "flag": "-c (compile only)", "meaning": "링크하지 않고 목적 파일(.o)만 생성" }
           ]
         }
       ]

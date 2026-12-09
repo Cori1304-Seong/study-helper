@@ -21,28 +21,28 @@
           "desc": "패스워드 부여 또는 변경하는 명령어지만, 계정을 사용하지 못하게 하거나 패스워드 만기일 및 유효기간 등을 설정할 수 있다, ",
           "options": [
             {
-              "flag": "-l",
+              "flag": "-l (lock)",
               "meaning": "사용자의 패스워드에 잠금을 걸어 로그인을 막음"
             },
             {
-              "flag": "-u",
+              "flag": "-u (unlock)",
               "meaning": "사용자의 패스워드 잠금 해제"
             },
             {
-              "flag": "-d",
+              "flag": "-d (delete)",
               "meaning": "사용자의 패스워드 제거(패스워드 없이 로그인 가능)"
             },
             {
-              "flag": "-n",
+              "flag": "-n (minimum, --mindays)",
               "meaning": "패스워드 변경까지의 최소 날짜 설정"
             },
             {
-              "flag": "-x",
+              "flag": "-x (maximum, --maxdays)",
               "meaning": "현재 패스워드의 유효 기간 설정",
               "detail": "-x [만료날짜] [사용자ID]\n예시: passwd -x 90 user01 (90일 뒤 암호 만료)\nshadow 연동: /etc/shadow 5번째 필드 (max)"
             },
             {
-              "flag": "-e",
+              "flag": "-e (expire)",
               "meaning": "다음에 로그인 시에 반드시 패스워드 변경 설정(/etc/shadow의 세 번째 필드의 값이 0으로 설정됨) "
             }
           ]

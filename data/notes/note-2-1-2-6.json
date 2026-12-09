@@ -21,27 +21,27 @@
           "desc": "파일시스템을 검사해 사용자·그룹별 실제 사용량을 quota 데이터베이스에 생성·갱신한다",
           "options": [
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "쿼터가 설정된 모든 파일시스템 검사"
             },
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 검사"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 검사"
             },
             {
-              "flag": "-c",
+              "flag": "-c (create)",
               "meaning": "기존 쿼터 파일을 읽지 않고 새로 생성"
             },
             {
-              "flag": "-m",
+              "flag": "-m (--no-remount)",
               "meaning": "검사 중 파일시스템을 읽기 전용으로 다시 마운트하지 않음"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "검사 진행 내용을 자세히 출력"
             }
           ],
@@ -52,19 +52,19 @@
           "desc": "편집기에서 사용자·그룹의 디스크 사용 한도와 유예 기간을 설정한다",
           "options": [
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 편집"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 편집"
             },
             {
-              "flag": "-p",
+              "flag": "-p (prototype)",
               "meaning": "기준 사용자·그룹의 설정을 복사"
             },
             {
-              "flag": "-t",
+              "flag": "-t (time)",
               "meaning": "soft limit 초과 후 허용되는 유예 기간 편집"
             }
           ],
@@ -75,19 +75,19 @@
           "desc": "파일시스템의 사용자·그룹 쿼터 적용을 활성화한다",
           "options": [
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "쿼터가 설정된 모든 파일시스템에서 활성화"
             },
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 활성화"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 활성화"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "처리 결과를 자세히 출력"
             }
           ],
@@ -98,19 +98,19 @@
           "desc": "파일시스템의 사용자·그룹 쿼터 적용을 비활성화한다",
           "options": [
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "쿼터가 설정된 모든 파일시스템에서 비활성화"
             },
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 비활성화"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 비활성화"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "처리 결과를 자세히 출력"
             }
           ],
@@ -121,23 +121,23 @@
           "desc": "파일시스템별 사용자·그룹의 쿼터 사용 현황을 요약해 출력한다",
           "options": [
             {
-              "flag": "-a",
+              "flag": "-a (all)",
               "meaning": "모든 쿼터 파일시스템 출력"
             },
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 현황 출력"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 현황 출력"
             },
             {
-              "flag": "-s",
+              "flag": "-s (--human-readable)",
               "meaning": "읽기 쉬운 단위로 표시"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "자세한 정보 출력"
             }
           ],
@@ -148,23 +148,23 @@
           "desc": "특정 사용자·그룹의 쿼터 사용량과 한도를 출력한다",
           "options": [
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 조회"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 조회"
             },
             {
-              "flag": "-s",
+              "flag": "-s (--human-readable)",
               "meaning": "읽기 쉬운 단위로 표시"
             },
             {
-              "flag": "-v",
+              "flag": "-v (verbose)",
               "meaning": "사용량이 없는 파일시스템도 포함해 자세히 출력"
             },
             {
-              "flag": "-q",
+              "flag": "-q (quiet)",
               "meaning": "한도를 초과한 파일시스템만 출력"
             }
           ],
@@ -175,19 +175,19 @@
           "desc": "편집기를 열지 않고 명령행에서 사용자·그룹의 쿼터 한도를 설정한다",
           "options": [
             {
-              "flag": "-u",
+              "flag": "-u (user)",
               "meaning": "사용자 쿼터 설정"
             },
             {
-              "flag": "-g",
+              "flag": "-g (group)",
               "meaning": "그룹 쿼터 설정"
             },
             {
-              "flag": "-p",
+              "flag": "-p (prototype)",
               "meaning": "기준 사용자·그룹의 쿼터 설정 복사"
             },
             {
-              "flag": "-t",
+              "flag": "-t (time)",
               "meaning": "블록·inode soft limit의 유예 기간 설정"
             }
           ],
